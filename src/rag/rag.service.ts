@@ -1,6 +1,7 @@
 import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { DataSource } from 'typeorm';
+import { InjectRepository } from '@nestjs/typeorm';
+import { DataSource, Repository } from 'typeorm';
 import OpenAI from 'openai';
 import { LawEmbedding } from './entities/law-embedding.entity';
 
@@ -21,6 +22,8 @@ export class RagService {
   constructor(
     private configService: ConfigService,
     private dataSource: DataSource,
+    @InjectRepository(LawEmbedding)
+    private lawEmbeddingRepository: Repository<LawEmbedding>,
   ) {
     this.openai = new OpenAI({
       apiKey: this.configService.get<string>('OPENAI_API_KEY') ?? '',
@@ -61,13 +64,13 @@ export class RagService {
     article: string,
   ): Promise<void> {
     const vector = await this.getEmbedding(content);
-    const vectorString = `[${vector.join(',')}]`;
-
-    await this.dataSource.query(
-      `INSERT INTO law_embeddings (source, content, article, embedding, created_at)
-       VALUES ($1, $2, $3, $4::vector, NOW())`,
-      [source, content, article, vectorString],
-    );
+    const entity = this.lawEmbeddingRepository.create({
+      source,
+      content,
+      article,
+      embedding: vector,
+    });
+    await this.lawEmbeddingRepository.save(entity);
   }
 
   async searchRelevantLaws(

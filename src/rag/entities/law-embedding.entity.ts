@@ -4,6 +4,7 @@ import {
   Column,
   CreateDateColumn,
 } from 'typeorm';
+import { VectorColumn } from '../types/vector-column';
 
 @Entity('law_embeddings')
 export class LawEmbedding {
@@ -19,8 +20,8 @@ export class LawEmbedding {
   @Column({ type: 'text', nullable: true })
   article: string;
 
-  @Column({ type: 'text' })
-  embedding: string;
+  @VectorColumn()
+  embedding: number[];
 
   @CreateDateColumn()
   created_at: Date;
