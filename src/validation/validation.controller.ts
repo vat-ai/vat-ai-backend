@@ -11,6 +11,8 @@ import {
 import { ValidationService } from './validation.service';
 import { ValidateBusinessDto } from './dto/validation.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+import type { JwtUser } from '../auth/jwt-user.interface';
 
 @Controller('validation')
 @UseGuards(JwtAuthGuard)
@@ -25,22 +27,22 @@ export class ValidationController {
   @Post('receipt/:receipt_id')
   validateReceiptBusiness(
     @Param('receipt_id', ParseIntPipe) receiptId: number,
-    @Request() req: { user: { id: number } },
+    @CurrentUser() user: JwtUser,
   ) {
     return this.validationService.validateReceiptBusiness(
       receiptId,
-      req.user.id,
+      user.userId,
     );
   }
 
   @Get('receipt/:receipt_id')
   getValidationByReceipt(
     @Param('receipt_id', ParseIntPipe) receiptId: number,
-    @Request() req: { user: { id: number } },
+    @CurrentUser() user: JwtUser,
   ) {
     return this.validationService.getValidationByReceipt(
       receiptId,
-      req.user.id,
+      user.userId,
     );
   }
 }

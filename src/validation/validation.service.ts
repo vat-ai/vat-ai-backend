@@ -90,7 +90,7 @@ export class ValidationService {
     }
   }
 
-  async validateReceiptBusiness(receiptId: number, userId: number) {
+  async validateReceiptBusiness(receiptId: number, userId: string) {
     const receipt = await this.receiptsRepository.findOne({
       where: { id: receiptId, user_id: userId },
     });
@@ -132,7 +132,7 @@ export class ValidationService {
     return validationResult;
   }
 
-  async getValidationByReceipt(receiptId: number, userId: number) {
+  async getValidationByReceipt(receiptId: number, userId: string) {
     const receipt = await this.receiptsRepository.findOne({
       where: { id: receiptId, user_id: userId },
     });
