@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import axios, { AxiosInstance } from 'axios';
 import { OcrExtractedData } from './dto/ocr-result.dto';
 import { OcrField } from './dto/ocr-field.dto';
+import { v4 as uuid4 } from 'uuid';
 
 interface NaverOcrResponse {
   images: Array<{
@@ -41,7 +42,7 @@ export class OcrService {
 
       const requestBody = {
         version: 'V2',
-        requestId: uuidv4(),
+        requestId: uuid4(),
         timestamp: Date.now(),
         images: [
           {
@@ -152,12 +153,4 @@ export class OcrService {
     };
     return formats[mimeType] || 'jpg';
   }
-}
-
-function uuidv4(): string {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
-    const r = (Math.random() * 16) | 0;
-    const v = c === 'x' ? r : (r & 0x3) | 0x8;
-    return v.toString(16);
-  });
 }
