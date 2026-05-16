@@ -3,7 +3,8 @@
     "allow": [
       "Bash(npm install *)",
       "Bash(mkdir -p /Users/hyeonseungkang/Projects/vat-ai-backend/src/users/entities /Users/hyeonseungkang/Projects/vat-ai-backend/src/receipts/entities /Users/hyeonseungkang/Projects/vat-ai-backend/src/ocr/entities /Users/hyeonseungkang/Projects/vat-ai-backend/src/validation/entities /Users/hyeonseungkang/Projects/vat-ai-backend/src/rag/entities /Users/hyeonseungkang/Projects/vat-ai-backend/src/deduction/entities /Users/hyeonseungkang/Projects/vat-ai-backend/src/timeseries/entities /Users/hyeonseungkang/Projects/vat-ai-backend/src/insights/entities /Users/hyeonseungkang/Projects/vat-ai-backend/src/reports/entities /Users/hyeonseungkang/Projects/vat-ai-backend/src/auth/strategies /Users/hyeonseungkang/Projects/vat-ai-backend/src/auth/guards /Users/hyeonseungkang/Projects/vat-ai-backend/src/common/filters /Users/hyeonseungkang/Projects/vat-ai-backend/src/common/interceptors /Users/hyeonseungkang/Projects/vat-ai-backend/src/common/decorators /Users/hyeonseungkang/Projects/vat-ai-backend/src/s3 /Users/hyeonseungkang/Projects/vat-ai-backend/src/ocr/dto /Users/hyeonseungkang/Projects/vat-ai-backend/src/rag/dto)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(git *)"
     ],
     "additionalDirectories": [
       "/Users/hyeonseungkang/Projects/vat-ai-backend/src/users"
