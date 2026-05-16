@@ -25,7 +25,7 @@ export class Report {
   user: User;
 
   @Column()
-  user_id: number;
+  user_id: string;
 
   @Column({ type: 'date' })
   period_start: Date;

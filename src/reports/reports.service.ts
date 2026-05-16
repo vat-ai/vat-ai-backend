@@ -46,7 +46,7 @@ export class ReportsService {
   }
 
   async generateReport(
-    userId: number,
+    userId: string,
     dto: GenerateReportDto,
   ): Promise<Report> {
     const periodStart = new Date(dto.period_start);
@@ -119,14 +119,14 @@ export class ReportsService {
     return this.reportsRepository.save(savedReport);
   }
 
-  async getUserReports(userId: number): Promise<Report[]> {
+  async getUserReports(userId: string): Promise<Report[]> {
     return this.reportsRepository.find({
       where: { user_id: userId },
       order: { created_at: 'DESC' },
     });
   }
 
-  async getReportById(reportId: number, userId: number): Promise<Report> {
+  async getReportById(reportId: number, userId: string): Promise<Report> {
     const report = await this.reportsRepository.findOne({
       where: { id: reportId, user_id: userId },
     });
@@ -140,7 +140,7 @@ export class ReportsService {
 
   async confirmReport(
     reportId: number,
-    userId: number,
+    userId: string,
     dto: ConfirmReportDto,
   ): Promise<Report> {
     const report = await this.getReportById(reportId, userId);
@@ -173,7 +173,7 @@ export class ReportsService {
 
   async getReportPdfUrl(
     reportId: number,
-    userId: number,
+    userId: string,
   ): Promise<{ pdf_url: string }> {
     const report = await this.getReportById(reportId, userId);
 
