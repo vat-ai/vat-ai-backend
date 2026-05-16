@@ -9,11 +9,7 @@ import {
 import { DeductionService } from './deduction.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
-
-interface JwtUser {
-  userId: number;
-  email: string;
-}
+import type { JwtUser } from '../auth/jwt-user.interface';
 
 @Controller('deduction')
 @UseGuards(JwtAuthGuard)

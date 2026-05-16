@@ -40,7 +40,7 @@ export class DeductionService {
 
   async analyzeDeduction(
     receiptId: number,
-    userId: number,
+    userId: string,
   ): Promise<Deduction> {
     const receipt = await this.receiptsRepository.findOne({
       where: { id: receiptId, user_id: userId },
@@ -154,7 +154,7 @@ ${lawContext}
 
   async getDeductionByReceiptId(
     receiptId: number,
-    userId: number,
+    userId: string,
   ): Promise<Deduction> {
     const receipt = await this.receiptsRepository.findOne({
       where: { id: receiptId, user_id: userId },
@@ -178,7 +178,7 @@ ${lawContext}
     return deduction;
   }
 
-  async getUserDeductionSummary(userId: number) {
+  async getUserDeductionSummary(userId: string) {
     const receipts = await this.receiptsRepository.find({
       where: { user_id: userId },
       select: ['id'],
