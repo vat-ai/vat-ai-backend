@@ -9,7 +9,8 @@ import {
 import { AuthService } from './auth.service';
 import { RegisterDto, LoginDto } from './dto/auth.dto';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
-import type { RequestUser } from './request-user.interface';
+import { CurrentUser } from '../common/decorators/current-user.decorator';
+import type { JwtUser } from './jwt-user.interface';
 
 @Controller('auth')
 export class AuthController {
@@ -27,7 +28,7 @@ export class AuthController {
 
   @UseGuards(JwtAuthGuard)
   @Get('me')
-  async getProfile(@Request() req: RequestUser) {
-    return this.authService.getProfile(req.user.userId);
+  async getProfile(@CurrentUser() user: JwtUser) {
+    return this.authService.getProfile(user.userId);
   }
 }

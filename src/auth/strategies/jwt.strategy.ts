@@ -6,7 +6,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { User } from '../../users/entities/user.entity';
 import { Payload } from '../dto/payload.dto';
-import { ParsedPayload } from '../dto/parsed-payload.dto';
+import { JwtUser } from '../jwt-user.interface';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
@@ -22,7 +22,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  async validate(payload: unknown): Promise<ParsedPayload> {
+  async validate(payload: unknown): Promise<JwtUser> {
     if (!(payload instanceof Payload)) {
       throw new UnauthorizedException();
     }
