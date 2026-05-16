@@ -18,7 +18,7 @@ export class Prediction {
   user: User;
 
   @Column()
-  user_id: number;
+  user_id: string;
 
   @Column({ type: 'date' })
   forecast_date: Date;

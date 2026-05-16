@@ -36,7 +36,7 @@ export class InsightsService {
     this.model = this.configService.get<string>('OPENAI_MODEL') ?? 'gpt-4o';
   }
 
-  async generateInsight(userId: number): Promise<Insight> {
+  async generateInsight(userId: string): Promise<Insight> {
     const now = new Date();
     const quarterStart = this.getQuarterStart(now);
 
@@ -150,7 +150,7 @@ risk_level 기준:
     }
   }
 
-  async getLatestInsight(userId: number): Promise<Insight> {
+  async getLatestInsight(userId: string): Promise<Insight> {
     const insight = await this.insightsRepository.findOne({
       where: { user_id: userId },
       order: { created_at: 'DESC' },

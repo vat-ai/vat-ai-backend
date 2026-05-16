@@ -2,11 +2,7 @@ import { Controller, Get, Post, UseGuards } from '@nestjs/common';
 import { InsightsService } from './insights.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
-
-interface JwtUser {
-  userId: number;
-  email: string;
-}
+import type { JwtUser } from '../auth/jwt-user.interface';
 
 @Controller('insights')
 @UseGuards(JwtAuthGuard)

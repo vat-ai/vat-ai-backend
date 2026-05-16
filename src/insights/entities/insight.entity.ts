@@ -20,7 +20,7 @@ export class Insight {
   user: User;
 
   @Column()
-  user_id: number;
+  user_id: string;
 
   @ManyToOne(() => Prediction, { nullable: true })
   @JoinColumn({ name: 'prediction_id' })

@@ -17,7 +17,7 @@ export class Timeseries {
   user: User;
 
   @Column()
-  user_id: number;
+  user_id: string;
 
   @Column({ type: 'date' })
   date: Date;
